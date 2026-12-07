@@ -1,0 +1,118 @@
+.registro__aviso {
+  padding: 18px;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--suave);
+  background-color: #f8fafc;
+  border: 1px dashed var(--borde);
+  border-radius: 10px;
+}
+
+.registro__resumen {
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  background-color: #ecfdf5;
+  border-left: 4px solid var(--principal);
+  border-radius: 8px;
+}
+
+.registro__resumen-titulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--principal);
+  margin-bottom: 8px;
+}
+
+.registro__resumen-dato {
+  font-size: 0.9rem;
+  color: var(--texto);
+  margin-bottom: 2px;
+}
+
+.registro__formulario {
+  display: grid;
+  gap: 16px;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+}
+
+.campo__etiqueta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--suave);
+}
+
+.campo__control {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--texto);
+  background-color: #f8fafc;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.campo__control:focus {
+  background-color: var(--blanco);
+  border-color: var(--principal);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.registro__mensaje {
+  margin-top: 16px;
+  padding: 12px 15px;
+  font-size: 0.88rem;
+  color: #065f46;
+  background-color: #d1fae5;
+  border-radius: 9px;
+  border-left: 4px solid var(--verde);
+}
+
+.registro__mensaje--error {
+  color: #991b1b;
+  background-color: #fee2e2;
+  border-left-color: var(--rojo);
+}
+
+.registro__historial {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--borde);
+}
+
+.registro__historial-titulo {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--suave);
+  margin-bottom: 12px;
+}
+
+.registro__historial-lista {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.registro__historial-item {
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  color: var(--texto);
+  background-color: #f8fafc;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
