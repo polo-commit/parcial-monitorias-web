@@ -100,10 +100,19 @@ const SelectorMonitoria = ({ seleccionada, onSeleccionar }) => {
               }
               onClick={() => onSeleccionar(materia)}
             >
-              <span className="selector__asignatura">{materia.asignatura}</span>
-              <span className="selector__monitor">
-                Monitor: {materia.monitor}
+              <span className="selector__avatar">
+                {materia.asignatura.charAt(0)}
               </span>
+
+              <span className="selector__datos">
+                <span className="selector__asignatura">
+                  {materia.asignatura}
+                </span>
+                <span className="selector__monitor">
+                  Monitor: {materia.monitor}
+                </span>
+              </span>
+
               <span className="selector__salon">{materia.salon}</span>
             </button>
           );

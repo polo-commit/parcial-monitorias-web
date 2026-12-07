@@ -9,6 +9,7 @@ const App = () => {
   return (
     <div className="app">
       <header className="app__cabecera">
+        <span className="app__etiqueta">Firebase · Firestore</span>
         <h1 className="app__titulo">Control de Asistencia a Monitorías</h1>
         <p className="app__subtitulo">
           Registra tu asistencia a las sesiones de refuerzo

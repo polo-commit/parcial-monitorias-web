@@ -1,82 +1,119 @@
 .registro__aviso {
-  padding: 18px;
+  padding: 30px 20px;
   text-align: center;
   font-size: 0.92rem;
   color: var(--suave);
   background-color: #f8fafc;
   border: 1px dashed var(--borde);
-  border-radius: 10px;
+  border-radius: 14px;
 }
 
+/* ---------- Resumen de la monitoría ---------- */
 .registro__resumen {
-  padding: 16px 18px;
-  margin-bottom: 20px;
-  background-color: #ecfdf5;
+  position: relative;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+  background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+  border: 1px solid #ccfbf1;
   border-left: 4px solid var(--principal);
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .registro__resumen-titulo {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.7rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: var(--principal);
-  margin-bottom: 8px;
+  letter-spacing: 1.4px;
+  color: var(--principal-oscuro);
+  margin-bottom: 10px;
 }
 
 .registro__resumen-dato {
   font-size: 0.9rem;
   color: var(--texto);
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
+.registro__resumen-dato strong {
+  color: var(--principal-oscuro);
+  font-weight: 700;
+}
+
+/* ---------- Formulario ---------- */
 .registro__formulario {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .campo {
   display: grid;
-  gap: 6px;
+  gap: 7px;
 }
 
 .campo__etiqueta {
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.76rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
   color: var(--suave);
 }
 
 .campo__control {
   width: 100%;
-  padding: 11px 14px;
+  padding: 12px 15px;
   font-family: inherit;
   font-size: 0.95rem;
   color: var(--texto);
   background-color: #f8fafc;
-  border: 1px solid var(--borde);
-  border-radius: 9px;
+  border: 1.5px solid var(--borde);
+  border-radius: 11px;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease,
     background-color 0.2s ease;
 }
 
+.campo__control::placeholder {
+  color: #94a3b8;
+}
+
+.campo__control:hover {
+  border-color: #cbd5e1;
+}
+
 .campo__control:focus {
   background-color: var(--blanco);
   border-color: var(--principal);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
 }
 
+/* ---------- Mensajes ---------- */
 .registro__mensaje {
-  margin-top: 16px;
-  padding: 12px 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 13px 16px;
   font-size: 0.88rem;
+  font-weight: 600;
   color: #065f46;
-  background-color: #d1fae5;
-  border-radius: 9px;
+  background-color: #ecfdf5;
+  border-radius: 11px;
   border-left: 4px solid var(--verde);
+  animation: aparecer 0.3s ease;
+}
+
+.registro__mensaje::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 0.7rem;
+  color: var(--blanco);
+  background-color: var(--verde);
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .registro__mensaje--error {
@@ -85,34 +122,67 @@
   border-left-color: var(--rojo);
 }
 
+.registro__mensaje--error::before {
+  content: "!";
+  background-color: var(--rojo);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Historial ---------- */
 .registro__historial {
-  margin-top: 22px;
-  padding-top: 18px;
+  margin-top: 24px;
+  padding-top: 20px;
   border-top: 1px solid var(--borde);
 }
 
 .registro__historial-titulo {
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1.2px;
   color: var(--suave);
-  margin-bottom: 12px;
+  margin-bottom: 13px;
 }
 
 .registro__historial-lista {
   list-style: none;
   display: grid;
-  gap: 8px;
-  max-height: 220px;
+  gap: 9px;
+  max-height: 230px;
   overflow-y: auto;
+  padding-right: 4px;
 }
 
 .registro__historial-item {
-  padding: 10px 14px;
+  position: relative;
+  padding: 11px 15px 11px 38px;
   font-size: 0.86rem;
   color: var(--texto);
   background-color: #f8fafc;
   border: 1px solid var(--borde);
-  border-radius: 8px;
+  border-radius: 10px;
+}
+
+.registro__historial-item::before {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-50%);
+  font-size: 0.65rem;
+  color: var(--principal);
+}
+
+.registro__historial-item strong {
+  color: var(--principal-oscuro);
 }

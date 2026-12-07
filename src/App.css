@@ -1,16 +1,18 @@
 :root {
-  --principal: #0f766e;
-  --principal-oscuro: #115e59;
+  --principal: #0d9488;
+  --principal-oscuro: #0f766e;
   --acento: #14b8a6;
+  --profundo: #0f172a;
   --texto: #1e293b;
   --suave: #64748b;
   --borde: #e2e8f0;
-  --fondo: #f1f5f9;
+  --fondo: #eef2f7;
   --blanco: #ffffff;
   --rojo: #dc2626;
   --verde: #059669;
-  --sombra: 0 2px 14px rgba(15, 23, 42, 0.08);
-  --radio: 14px;
+  --sombra-suave: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --sombra: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 12px 28px -6px rgba(15, 23, 42, 0.14);
+  --radio: 18px;
 }
 
 * {
@@ -22,6 +24,8 @@
 body {
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   background-color: var(--fondo);
+  background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.28) 1px, transparent 0);
+  background-size: 22px 22px;
   color: var(--texto);
   line-height: 1.55;
 }
@@ -34,53 +38,111 @@ body {
 
 /* ---------- Cabecera ---------- */
 .app__cabecera {
-  background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #10b981 100%);
-  color: var(--blanco);
-  padding: 42px 24px 38px;
+  position: relative;
+  overflow: hidden;
+  padding: 54px 24px 66px;
   text-align: center;
-  box-shadow: 0 4px 18px rgba(15, 118, 110, 0.3);
+  color: var(--blanco);
+  background:
+    radial-gradient(circle at 18% 0%, rgba(20, 184, 166, 0.55), transparent 45%),
+    radial-gradient(circle at 88% 110%, rgba(14, 165, 233, 0.5), transparent 52%),
+    linear-gradient(135deg, #0f172a 0%, #115e59 55%, #0f766e 100%);
+}
+
+.app__cabecera::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+
+.app__cabecera::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: -5%;
+  width: 110%;
+  height: 38px;
+  background: var(--fondo);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.app__etiqueta {
+  position: relative;
+  display: inline-block;
+  padding: 6px 16px;
+  margin-bottom: 18px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #99f6e4;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(153, 246, 228, 0.35);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
 }
 
 .app__titulo {
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 0.4px;
+  position: relative;
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.15;
 }
 
 .app__subtitulo {
-  margin-top: 8px;
-  font-size: 0.98rem;
-  opacity: 0.9;
+  position: relative;
+  margin-top: 12px;
+  font-size: 1rem;
+  color: #ccfbf1;
+  opacity: 0.92;
 }
 
 /* ---------- Contenido ---------- */
 .app__contenido {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 26px;
   align-items: start;
   width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 32px 24px 50px;
+  max-width: 1140px;
+  margin: -18px auto 0;
+  padding: 0 24px 56px;
   flex: 1;
 }
 
 .panel {
+  position: relative;
   background-color: var(--blanco);
   border-radius: var(--radio);
   box-shadow: var(--sombra);
-  padding: 26px;
+  padding: 28px;
+  overflow: hidden;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, var(--principal), var(--acento), #38bdf8);
 }
 
 .panel__titulo {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 1.1rem;
-  font-weight: 600;
+  gap: 13px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.2px;
   margin-bottom: 22px;
-  padding-bottom: 16px;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--borde);
 }
 
@@ -88,13 +150,14 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  font-size: 0.9rem;
-  font-weight: 700;
+  width: 32px;
+  height: 32px;
+  font-size: 0.85rem;
+  font-weight: 800;
   color: var(--blanco);
-  background-color: var(--principal);
-  border-radius: 50%;
+  background: linear-gradient(135deg, var(--principal), var(--acento));
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(13, 148, 136, 0.35);
   flex-shrink: 0;
 }
 
@@ -102,17 +165,17 @@ body {
 .boton {
   font-family: inherit;
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.2px;
   border: none;
-  border-radius: 10px;
-  padding: 12px 20px;
+  border-radius: 11px;
+  padding: 13px 22px;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease,
-    box-shadow 0.2s ease;
+  transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
 
 .boton:active {
-  transform: scale(0.98);
+  transform: scale(0.985);
 }
 
 .boton:disabled {
@@ -123,47 +186,54 @@ body {
 .boton--principal {
   width: 100%;
   color: var(--blanco);
-  background-color: var(--principal);
-  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+  background: linear-gradient(135deg, var(--principal) 0%, var(--acento) 100%);
+  box-shadow: 0 6px 16px -4px rgba(13, 148, 136, 0.55);
 }
 
 .boton--principal:hover:not(:disabled) {
-  background-color: var(--principal-oscuro);
-  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.32);
+  background: linear-gradient(135deg, var(--principal-oscuro) 0%, var(--principal) 100%);
+  box-shadow: 0 10px 22px -6px rgba(13, 148, 136, 0.65);
+  transform: translateY(-1px);
 }
 
 .boton--secundario {
-  color: var(--principal);
-  background-color: #ecfdf5;
+  color: var(--principal-oscuro);
+  background-color: #f0fdfa;
   border: 1px solid #99f6e4;
 }
 
 .boton--secundario:hover {
-  background-color: #d1fae5;
+  background-color: #ccfbf1;
 }
 
 /* ---------- Pie ---------- */
 .app__pie {
-  padding: 18px 24px;
+  padding: 20px 24px;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.3px;
   color: var(--suave);
   border-top: 1px solid var(--borde);
   background-color: var(--blanco);
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .app__contenido {
     grid-template-columns: 1fr;
-    padding: 22px 16px 40px;
+    padding: 0 16px 40px;
+  }
+
+  .app__cabecera {
+    padding: 38px 18px 56px;
   }
 
   .app__titulo {
-    font-size: 1.5rem;
+    font-size: 1.65rem;
+    letter-spacing: -0.4px;
   }
 
   .panel {
-    padding: 20px;
+    padding: 22px;
   }
 }
